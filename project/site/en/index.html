@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SoftBuddy — Your Claude Code desk companion</title>
+<meta name="description" content="SoftBuddy is an iOS companion app that pairs with your Mac over Bluetooth and turns Claude Code's live state into a pocket-sized pixel character."/>
+<link rel="stylesheet" href="../site.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">S</span>
+      <span>SoftBuddy</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#states">States</a>
+      <a href="#faq">FAQ</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap: 14px;">
+      <div class="lang-switch" aria-label="language">
+        <a href="../index.html">中</a>
+        <a href="index.html" class="active">EN</a>
+      </div>
+      <a href="https://apps.apple.com/app/id6772741257" target="_blank" rel="noopener" class="nav-cta">
+        Get the app
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section style="padding: 80px 0 64px;">
+  <div class="wrap" style="display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center;">
+    <div>
+      <div class="eyebrow">FOR CLAUDE CODE · iOS COMPANION</div>
+      <h1 style="margin-top: 18px;">A pocket buddy<br/>for every turn<br/>Claude <span style="color: var(--coral-500);">takes.</span></h1>
+      <p style="font-size: 19px; color: var(--ink-500); margin-top: 22px; max-width: 520px;">
+        SoftBuddy is a pixel companion that lives on your iPhone. Pair it with your Mac over Bluetooth and watch Claude Code's progress, waits, prompts and wins turn into glanceable little gestures.
+      </p>
+      <div style="display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap;" id="download">
+        <a href="https://apps.apple.com/app/id6772741257" target="_blank" rel="noopener" class="app-store" aria-label="Download on App Store">
+          <svg class="app-store-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 12.04c-.03-2.95 2.41-4.36 2.52-4.43-1.37-2-3.51-2.28-4.27-2.31-1.82-.18-3.55 1.07-4.47 1.07-.94 0-2.35-1.05-3.86-1.02-1.99.03-3.82 1.16-4.84 2.94-2.06 3.57-.53 8.86 1.49 11.76.98 1.42 2.15 3.02 3.69 2.96 1.48-.06 2.04-.96 3.83-.96 1.78 0 2.29.96 3.86.93 1.59-.03 2.6-1.45 3.58-2.88 1.12-1.65 1.59-3.25 1.62-3.34-.04-.02-3.11-1.19-3.15-4.72zM14.4 4.43c.81-.99 1.36-2.36 1.21-3.73-1.17.05-2.59.78-3.43 1.76-.75.86-1.41 2.26-1.23 3.59 1.31.1 2.65-.66 3.45-1.62z"/></svg>
+          <span class="app-store-text">
+            <span class="small">Download on</span>
+            <span class="big">App Store</span>
+          </span>
+        </a>
+        <a href="#how" class="btn btn-ghost">See how pairing works</a>
+      </div>
+      <div style="margin-top: 28px; font-family: var(--mono); font-size: 12px; color: var(--ink-400); letter-spacing: 0.04em;">
+        iOS 17.0+ · iPhone 11 or later · Bluetooth required
+      </div>
+    </div>
+
+    <div style="position: relative; aspect-ratio: 1 / 1; max-width: 480px; justify-self: end; width: 100%;">
+      <div class="scanlines" style="
+        position: absolute; inset: 0;
+        background-color: #2A2520;
+        border-radius: 40px;
+        box-shadow:
+          inset 0 2px 0 rgba(255,255,255,0.05),
+          0 30px 80px -20px rgba(40, 30, 20, 0.45),
+          0 8px 24px -8px rgba(40, 30, 20, 0.3);
+      ">
+        <div style="position:absolute; top:18px; left:18px; font-family:var(--mono); font-size:10px; color: rgba(255,255,255,0.35); letter-spacing:0.14em;">SOFTBUDDY · v1.0</div>
+        <div style="position:absolute; top:18px; right:18px; font-family:var(--mono); font-size:10px; color: var(--coral-300); letter-spacing:0.14em; display:flex; align-items:center; gap:6px;">
+          <span style="width:6px; height:6px; border-radius:50%; background: var(--st-idle); box-shadow: 0 0 6px var(--st-idle);"></span>
+          IDLE
+        </div>
+        <div id="mascot-stage" style="position: absolute; inset: 60px; display: grid; place-items: center;"></div>
+        <div style="position:absolute; bottom: 18px; left: 18px; right: 18px; display: flex; justify-content: space-between; font-family:var(--mono); font-size:10px; color: rgba(255,255,255,0.45); letter-spacing:0.14em;">
+          <span>FELIX'S MACBOOK PRO</span>
+          <span>184,502 TOK</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section style="padding: 24px 0 64px;">
+  <div class="wrap">
+    <div style="display:flex; gap: 48px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+                padding: 24px 32px; border-radius: var(--radius-lg);
+                background: var(--chrome); border: 1px solid rgba(40, 30, 20, 0.06);">
+      <div style="font-family: var(--mono); font-size: 12px; color: var(--ink-500); letter-spacing: 0.12em; text-transform: uppercase;">
+        Works with your workflow
+      </div>
+      <div style="display:flex; gap: 36px; flex-wrap: wrap; font-weight: 600; color: var(--ink-800); font-size: 15px;">
+        <span>Claude Code CLI</span>
+        <span>·</span>
+        <span>Claude Desktop</span>
+        <span>·</span>
+        <span>MCP Servers</span>
+        <span>·</span>
+        <span>Terminal / iTerm</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">FEATURES</div>
+      <h2>Quiet by default,<br/>present when it matters.</h2>
+      <p>SoftBuddy doesn't ping. It doesn't steal focus. It's just a small character on your desk that breathes, blinks, and shakes when Claude needs your approval.</p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <div style="color: var(--st-idle);"><span class="card-dot"></span></div>
+        <h3>Live connection status</h3>
+        <p>Pairs with your Mac over low-energy Bluetooth. Wakes when Claude Code is active, dozes the rest of the time.</p>
+      </div>
+      <div class="card">
+        <div style="color: var(--st-busy);"><span class="card-dot"></span></div>
+        <h3>Seven distinct moods</h3>
+        <p>Idle, Busy, Needs You, Done, Whoa, Thanks, Asleep — each with its own breathing, blink, shake and confetti.</p>
+      </div>
+      <div class="card">
+        <div style="color: var(--st-attention);"><span class="card-dot"></span></div>
+        <h3>Approval nudges</h3>
+        <p>When Claude needs you to approve a Bash command or file write, SoftBuddy hops, waves, and gives your phone a single tap.</p>
+      </div>
+      <div class="card">
+        <div style="color: var(--st-celebrate);"><span class="card-dot"></span></div>
+        <h3>Win moments</h3>
+        <p>Tests green, build successful, long task done — a tiny confetti burst. Small celebrations are still celebrations.</p>
+      </div>
+      <div class="card">
+        <div style="color: var(--ink-500);"><span class="card-dot"></span></div>
+        <h3>Session history</h3>
+        <p>Last 200 events, token usage, and daily activity rollups. A lightweight, local-only journal.</p>
+      </div>
+      <div class="card">
+        <div style="color: var(--coral-500);"><span class="card-dot"></span></div>
+        <h3>Dark / light / auto</h3>
+        <p>Full portrait and landscape support, Dynamic Island status, and adjustable density.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="background: var(--chrome); border-top: 1px solid rgba(40,30,20,0.06); border-bottom: 1px solid rgba(40,30,20,0.06);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">HOW IT WORKS</div>
+      <h2>Put it on your desk.<br/>SoftBuddy handles the rest.</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card" style="background: var(--card);">
+        <div class="mono" style="font-size: 11px; color: var(--coral-600); letter-spacing: 0.14em;">STEP 01</div>
+        <h3 style="margin-top: 8px;">Open SoftBuddy on iPhone</h3>
+        <p>Once you grant Bluetooth permission, SoftBuddy starts advertising and the chest LED begins to breathe.</p>
+      </div>
+      <div class="card" style="background: var(--card);">
+        <div class="mono" style="font-size: 11px; color: var(--coral-600); letter-spacing: 0.14em;">STEP 02</div>
+        <h3 style="margin-top: 8px;">Run Claude Code on your Mac</h3>
+        <p>Our small helper runs locally on your Mac and scans for nearby Buddies as a BLE Central.</p>
+      </div>
+      <div class="card" style="background: var(--card);">
+        <div class="mono" style="font-size: 11px; color: var(--coral-600); letter-spacing: 0.14em;">STEP 03</div>
+        <h3 style="margin-top: 8px;">Tap "Accept pairing"</h3>
+        <p>That's it. From now on, SoftBuddy will reconnect automatically whenever both devices are nearby.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 32px; padding: 22px 28px; border-radius: var(--radius-md);
+                background: var(--ink-900); color: var(--ink-100); font-family: var(--mono); font-size: 13px;
+                display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+      <span style="color: var(--coral-300);">$</span>
+      <span style="color: var(--ink-50);">brew install</span>
+      <span style="color: var(--coral-300);">softbuddy-helper</span>
+      <span style="color: var(--ink-400);">&amp;&amp;</span>
+      <span style="color: var(--ink-50);">softbuddy-helper pair</span>
+      <span style="margin-left:auto; font-size: 11px; color: var(--ink-400); letter-spacing: 0.1em;">⌘ + C copied</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATES SHOWCASE -->
+<section id="states">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">STATES</div>
+      <h2>It tells you<br/>with its body.</h2>
+      <p>Every mood maps to a real event in Claude Code. We didn't invent emotions — we just translated things that already happen into a little robot's body language.</p>
+    </div>
+
+    <div class="grid grid-4">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <div class="mono" style="font-size: 11px; color: var(--ink-400); letter-spacing: 0.12em;">STATE / 01</div>
+            <h3 style="margin-top: 4px;">Idle</h3>
+          </div>
+          <span style="width: 14px; height: 14px; border-radius:50%; background: var(--st-idle); box-shadow: 0 0 0 5px rgba(79,179,160,0.18);"></span>
+        </div>
+        <p style="margin-top: 14px;">Connected and waiting for your next prompt. Gentle breathing.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <div class="mono" style="font-size: 11px; color: var(--ink-400); letter-spacing: 0.12em;">STATE / 02</div>
+            <h3 style="margin-top: 4px;">Busy</h3>
+          </div>
+          <span style="width: 14px; height: 14px; border-radius:50%; background: var(--st-busy); box-shadow: 0 0 0 5px rgba(91,143,217,0.18);"></span>
+        </div>
+        <p style="margin-top: 14px;">Claude is thinking or running tools. Eyes scan, an occasional sweat drop.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <div class="mono" style="font-size: 11px; color: var(--ink-400); letter-spacing: 0.12em;">STATE / 03</div>
+            <h3 style="margin-top: 4px;">Needs You</h3>
+          </div>
+          <span style="width: 14px; height: 14px; border-radius:50%; background: var(--st-attention); box-shadow: 0 0 0 5px rgba(224,77,73,0.18);"></span>
+        </div>
+        <p style="margin-top: 14px;">Awaiting your approval for a tool call. Exclamation mark, full-body shake.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <div class="mono" style="font-size: 11px; color: var(--ink-400); letter-spacing: 0.12em;">STATE / 04</div>
+            <h3 style="margin-top: 4px;">Done</h3>
+          </div>
+          <span style="width: 14px; height: 14px; border-radius:50%; background: var(--st-celebrate); box-shadow: 0 0 0 5px rgba(111,195,111,0.18);"></span>
+        </div>
+        <p style="margin-top: 14px;">Task complete, all tests passed. One jump + confetti.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <div class="mono" style="font-size: 11px; color: var(--ink-400); letter-spacing: 0.12em;">STATE / 05</div>
+            <h3 style="margin-top: 4px;">Whoa</h3>
+          </div>
+          <span style="width: 14px; height: 14px; border-radius:50%; background: var(--st-dizzy); box-shadow: 0 0 0 5px rgba(181,123,217,0.18);"></span>
+        </div>
+        <p style="margin-top: 14px;">Phone shaken too hard. Spiral eyes, stars circling the head.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <div class="mono" style="font-size: 11px; color: var(--ink-400); letter-spacing: 0.12em;">STATE / 06</div>
+            <h3 style="margin-top: 4px;">Thanks</h3>
+          </div>
+          <span style="width: 14px; height: 14px; border-radius:50%; background: var(--st-heart); box-shadow: 0 0 0 5px rgba(227,122,176,0.18);"></span>
+        </div>
+        <p style="margin-top: 14px;">You just responded to an approval. A few hearts float up.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <div class="mono" style="font-size: 11px; color: var(--ink-400); letter-spacing: 0.12em;">STATE / 07</div>
+            <h3 style="margin-top: 4px;">Asleep</h3>
+          </div>
+          <span style="width: 14px; height: 14px; border-radius:50%; background: var(--st-sleep); box-shadow: 0 0 0 5px rgba(154,147,138,0.18);"></span>
+        </div>
+        <p style="margin-top: 14px;">No host paired. Head tilted, soft zZz.</p>
+      </div>
+
+      <div class="card" style="background: var(--ink-900); color: var(--ink-50); border-color: var(--ink-900);">
+        <div class="mono" style="font-size: 11px; color: var(--coral-300); letter-spacing: 0.12em;">+ MORE</div>
+        <h3 style="margin-top: 4px; color: var(--ink-50);">Hidden states</h3>
+        <p style="color: var(--ink-300); margin-top: 14px;">Repeated shakes, long idle naps, birthday surprise… find them yourself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY POSTURE -->
+<section style="background: var(--ink-900); color: var(--ink-50);">
+  <div class="wrap" style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;">
+    <div>
+      <div class="eyebrow" style="color: var(--coral-300);">PRIVACY</div>
+      <h2 style="color: var(--ink-50); margin-top: 14px;">Your code never<br/>leaves your machine.</h2>
+      <p style="color: var(--ink-300); font-size: 17px; margin-top: 18px; max-width: 460px;">
+        SoftBuddy doesn't upload prompts, files, or token contents. It's end-to-end local Bluetooth between your iPhone and your Mac — only state enums, counts, and timestamps cross the wire.
+      </p>
+      <a href="privacy.html" class="btn btn-ghost" style="margin-top: 28px; color: var(--ink-50); border-color: rgba(255,255,255,0.18);">
+        Read the full privacy policy →
+      </a>
+    </div>
+    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-lg); padding: 28px; font-family: var(--mono); font-size: 13px; line-height: 1.9;">
+      <div style="color: var(--ink-400); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px;">DATA PACKETS · OVER BLE</div>
+      <div style="color: var(--coral-300);">// SoftBuddy ← Helper</div>
+      <div>{ state: <span style="color: #88DE85;">"busy"</span>, running: <span style="color: #88DE85;">3</span>,</div>
+      <div>&nbsp;&nbsp;tokens_today: <span style="color: #88DE85;">42800</span>,</div>
+      <div>&nbsp;&nbsp;ts: <span style="color: #88DE85;">1716579600</span> }</div>
+      <div style="margin-top: 16px; color: var(--ink-400);">// No prompts. No source code. No paths.</div>
+      <div style="color: var(--ink-400);">// Encryption: BLE LE Secure Connections.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap-narrow">
+    <div class="section-head" style="text-align: center; margin-left: auto; margin-right: auto;">
+      <div class="eyebrow">FAQ</div>
+      <h2 style="margin-top: 12px;">A few common questions</h2>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <details class="card" style="padding: 0;">
+        <summary style="cursor:pointer; padding: 22px 28px; font-weight: 600; font-size: 16px; list-style: none; display:flex; justify-content:space-between; align-items:center;">
+          Is SoftBuddy free?
+          <span style="font-family: var(--mono); color: var(--coral-500);">+</span>
+        </summary>
+        <div style="padding: 0 28px 22px; color: var(--ink-500); font-size: 15px; line-height: 1.7;">Free to download. No in-app purchases, no subscription, no ads. If we ever launch a Pro tier, we'll announce it separately.</div>
+      </details>
+      <details class="card" style="padding: 0;">
+        <summary style="cursor:pointer; padding: 22px 28px; font-weight: 600; font-size: 16px; list-style: none; display:flex; justify-content:space-between; align-items:center;">
+          What permissions does it need?
+          <span style="font-family: var(--mono); color: var(--coral-500);">+</span>
+        </summary>
+        <div style="padding: 0 28px 22px; color: var(--ink-500); font-size: 15px; line-height: 1.7;">Only Bluetooth, for device discovery and pairing. Notifications are optional, for approval pings. We don't ask for camera, microphone, photos, or location.</div>
+      </details>
+      <details class="card" style="padding: 0;">
+        <summary style="cursor:pointer; padding: 22px 28px; font-weight: 600; font-size: 16px; list-style: none; display:flex; justify-content:space-between; align-items:center;">
+          What's the Mac helper?
+          <span style="font-family: var(--mono); color: var(--coral-500);">+</span>
+        </summary>
+        <div style="padding: 0 28px 22px; color: var(--ink-500); font-size: 15px; line-height: 1.7;">A ~2MB command-line tool provided by SoftBuddy Lab. It listens to Claude Code's event stream and forwards state over Bluetooth. Runs entirely on your Mac — no remote server is contacted.</div>
+      </details>
+      <details class="card" style="padding: 0;">
+        <summary style="cursor:pointer; padding: 22px 28px; font-weight: 600; font-size: 16px; list-style: none; display:flex; justify-content:space-between; align-items:center;">
+          Android / Windows support?
+          <span style="font-family: var(--mono); color: var(--coral-500);">+</span>
+        </summary>
+        <div style="padding: 0 28px 22px; color: var(--ink-500); font-size: 15px; line-height: 1.7;">iOS + macOS only for now. A Windows helper is on the roadmap. Android depends on demand.</div>
+      </details>
+      <details class="card" style="padding: 0;">
+        <summary style="cursor:pointer; padding: 22px 28px; font-weight: 600; font-size: 16px; list-style: none; display:flex; justify-content:space-between; align-items:center;">
+          Battery impact?
+          <span style="font-family: var(--mono); color: var(--coral-500);">+</span>
+        </summary>
+        <div style="padding: 0 28px 22px; color: var(--ink-500); font-size: 15px; line-height: 1.7;">Uses Core Bluetooth low-energy advertising. Average draw &lt;2% per hour. Drops further when idle in the background.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section style="padding: 96px 0 120px;">
+  <div class="wrap" style="text-align: center;">
+    <div class="eyebrow">READY?</div>
+    <h2 style="margin-top: 12px; font-size: 56px;">Bring Claude<br/>out of the window.</h2>
+    <div style="display: flex; gap: 14px; justify-content: center; margin-top: 36px; flex-wrap: wrap;">
+      <a href="https://apps.apple.com/app/id6772741257" target="_blank" rel="noopener" class="app-store">
+        <svg class="app-store-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 12.04c-.03-2.95 2.41-4.36 2.52-4.43-1.37-2-3.51-2.28-4.27-2.31-1.82-.18-3.55 1.07-4.47 1.07-.94 0-2.35-1.05-3.86-1.02-1.99.03-3.82 1.16-4.84 2.94-2.06 3.57-.53 8.86 1.49 11.76.98 1.42 2.15 3.02 3.69 2.96 1.48-.06 2.04-.96 3.83-.96 1.78 0 2.29.96 3.86.93 1.59-.03 2.6-1.45 3.58-2.88 1.12-1.65 1.59-3.25 1.62-3.34-.04-.02-3.11-1.19-3.15-4.72zM14.4 4.43c.81-.99 1.36-2.36 1.21-3.73-1.17.05-2.59.78-3.43 1.76-.75.86-1.41 2.26-1.23 3.59 1.31.1 2.65-.66 3.45-1.62z"/></svg>
+        <span class="app-store-text">
+          <span class="small">Download on</span>
+          <span class="big">App Store</span>
+        </span>
+      </a>
+      <a href="support.html" class="btn btn-ghost">Get help</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand">
+          <span class="brand-mark">S</span>
+          <span>SoftBuddy</span>
+        </a>
+        <p style="margin-top: 14px; font-size: 14px; color: var(--ink-500); max-width: 280px;">
+          A pixel Claude Code companion that lives on your iPhone. Add a little rhythm to your coding day.
+        </p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#states">States</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="support.html">Support center</a></li>
+          <li><a href="support.html#contact">Contact</a></li>
+          <li><a href="support.html#status">Service status</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>© 2026 SoftBuddy Lab. All rights reserved.</span>
+      <span>Made with care · v1.0.0</span>
+    </div>
+  </div>
+</footer>
+
+<!-- inline pixel mascot renderer (same as zh) -->
+<script>
+(function renderMascot() {
+  const grid = [
+    "........BB......",
+    "........BB......",
+    "........AA......",
+    "........AA......",
+    "...SSSSSSSSSSS..",
+    "..SssssssssssS..",
+    "..SsFFFFFFFFFsS.",
+    "..SsFEEFFFEEFsS.",
+    "..SsFEpFFFEpFsS.",
+    "..SsFEpFFFEpFsS.",
+    "..SsFEEFFFEEFsS.",
+    "..SsFFFFFFFFFsS.",
+    "..SsssssLLsssS..",
+    "..SsssssLLsssS..",
+    "...SSSSSSSSSSS..",
+    "....SS......SS..",
+    "....ff......ff..",
+    "....ff......ff..",
+    "................",
+  ];
+  const cols = 16, rows = grid.length;
+  const px = 14;
+  const W = cols * px, H = rows * px;
+  const C = { 'A': '#2C2620', 'B': '#EA6A3C', 'S': '#1B1714', 's': '#3D362F', 'F': '#0E1A18', 'E': '#4FB3A0', 'p': '#0E1A18', 'L': '#EA6A3C', 'f': '#1B1714' };
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('width', '100%'); svg.setAttribute('height', '100%');
+  svg.setAttribute('class', 'pixel-art');
+  svg.style.maxWidth = '320px';
+  svg.style.filter = 'drop-shadow(0 14px 30px rgba(0,0,0,0.45))';
+  const body = document.createElementNS(svgNS, 'g');
+  body.style.animation = 'mascot-bob 3.2s ease-in-out infinite';
+  body.style.transformOrigin = 'center';
+  svg.appendChild(body);
+  const antenna = document.createElementNS(svgNS, 'g');
+  antenna.style.animation = 'mascot-sway 2.6s ease-in-out infinite';
+  antenna.style.transformOrigin = `${8*px}px ${4*px}px`;
+  body.appendChild(antenna);
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const ch = grid[r][c];
+      if (ch === '.' || ch === ' ') continue;
+      const rect = document.createElementNS(svgNS, 'rect');
+      rect.setAttribute('x', c * px); rect.setAttribute('y', r * px);
+      rect.setAttribute('width', px); rect.setAttribute('height', px);
+      rect.setAttribute('fill', C[ch] || '#fff');
+      if (ch === 'A' || ch === 'B') antenna.appendChild(rect); else body.appendChild(rect);
+      if (ch === 'B') rect.style.animation = 'mascot-glow 1.6s ease-in-out infinite';
+      if (ch === 'L') rect.style.animation = 'mascot-led 1.4s ease-in-out infinite';
+    }
+  }
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes mascot-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes mascot-sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    @keyframes mascot-glow { 0%,100% { opacity: 0.7; } 50% { opacity: 1; filter: brightness(1.6); } }
+    @keyframes mascot-led  { 0%,100% { opacity: 0.55; } 50% { opacity: 1; } }
+  `;
+  document.head.appendChild(style);
+  document.getElementById('mascot-stage').appendChild(svg);
+})();
+</script>
+
+</body>
+</html>

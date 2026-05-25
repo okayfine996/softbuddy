@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>隐私政策 — SoftBuddy</title>
+<meta name="description" content="SoftBuddy 的隐私政策。SoftBuddy 不上传 prompt、源码或个人内容，仅在本地蓝牙范围内传输状态信号。"/>
+<link rel="stylesheet" href="site.css"/>
+</head>
+<body>
+
+<!-- nav -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">S</span>
+      <span>SoftBuddy</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#features">功能</a>
+      <a href="index.html#how">连接方式</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="support.html">支持</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap: 14px;">
+      <div class="lang-switch"><a href="privacy.html" class="active">中</a><a href="en/privacy.html">EN</a></div>
+      <a href="index.html#download" class="nav-cta">下载 App</a>
+    </div>
+  </div>
+</header>
+
+<!-- hero -->
+<section class="legal-hero">
+  <div class="wrap">
+    <div class="eyebrow">法律 · LEGAL</div>
+    <h1 style="margin-top: 10px;">隐私政策</h1>
+    <p class="lede">最近更新：2026-05-25 · 生效日期：2026-05-25 · 中英文版本以本文为准</p>
+  </div>
+</section>
+
+<!-- body -->
+<section class="legal-body">
+  <div class="wrap">
+    <div class="legal-layout">
+
+      <aside class="legal-toc" aria-label="目录">
+        <h4>目录</h4>
+        <ol>
+          <li><a href="#summary">速览</a></li>
+          <li><a href="#collect">我们收集什么</a></li>
+          <li><a href="#not-collect">我们<em>不</em>收集什么</a></li>
+          <li><a href="#use">数据用途</a></li>
+          <li><a href="#share">第三方共享</a></li>
+          <li><a href="#storage">本地存储与保留</a></li>
+          <li><a href="#permissions">设备权限</a></li>
+          <li><a href="#children">未成年人</a></li>
+          <li><a href="#rights">你的权利</a></li>
+          <li><a href="#changes">政策变更</a></li>
+          <li><a href="#contact">联系我们</a></li>
+        </ol>
+      </aside>
+
+      <main>
+        <div class="callout">
+          <span class="label">TL;DR</span>
+          <p>SoftBuddy 不会把你的 prompt、源代码、文件名、目录结构、token 内容或任何账户信息发送到任何服务器。所有显示在小伙伴脸上的状态，都来自你 Mac 本机通过蓝牙发来的一串枚举值和计数。</p>
+        </div>
+
+        <h2 id="summary">1. 速览</h2>
+        <p>SoftBuddy（"应用"）是由 SoftBuddy Lab（"我们"）开发的一款 iOS 配套应用，用于将你 Mac 上 Claude Code 的运行状态可视化地呈现为一只像素小角色。本应用以"本地优先 / 离线运行"为设计原则，不依赖云端服务，不需要账号注册。</p>
+        <p>本政策说明在你使用 SoftBuddy 时，我们如何处理可能涉及的少量数据。</p>
+
+        <h2 id="collect">2. 我们收集什么</h2>
+        <p>SoftBuddy 仅在你的 iPhone 与你的 Mac 之间，通过<strong>本地蓝牙低功耗（BLE）</strong>传输以下信息：</p>
+        <ul>
+          <li><strong>状态枚举</strong>：例如 <code class="mono">idle</code> / <code class="mono">busy</code> / <code class="mono">attention</code> / <code class="mono">done</code>。</li>
+          <li><strong>计数</strong>：正在运行的 session 数量、等待审批的数量、本日累计 token 数（仅数字，不含内容）。</li>
+          <li><strong>主机名</strong>：你的 Mac 在系统设置中的显示名（例如 <code class="mono">Felix's MacBook Pro</code>），仅用于在 UI 中标识当前连接的主机。</li>
+          <li><strong>事件时间戳</strong>：Unix 秒级时间戳，用于显示"最近一次活动 12 分钟前"等相对时间。</li>
+        </ul>
+        <p>以上数据全部仅存在于你的两台设备之间，<strong>不会上传到我们的服务器，也不会被任何第三方接收</strong>。</p>
+
+        <h2 id="not-collect">3. 我们<em>不</em>收集什么</h2>
+        <p>为避免误解，请明确以下信息 <strong>从不</strong> 被 SoftBuddy 读取或传输：</p>
+        <ul>
+          <li>你的 prompt 内容、Claude 的回复内容</li>
+          <li>源代码、文件内容、文件名或目录路径</li>
+          <li>Bash 命令的具体内容（仅传"等待审批"这一信号，命令文本可选地、由你授权后才显示在手机上，且不离开设备）</li>
+          <li>API key、账户信息、订阅信息</li>
+          <li>位置、相机、麦克风、相册、通讯录、日历、健康数据</li>
+          <li>广告标识符（IDFA）或任何用于跟踪的标识符</li>
+        </ul>
+
+        <h2 id="use">4. 数据用途</h2>
+        <p>从你 Mac 收到的状态信号，仅用于：</p>
+        <ul>
+          <li>驱动小伙伴的动画状态（呼吸、抖动、庆祝等）</li>
+          <li>在 App 内显示一条事件历史（最近 200 条，仅本地）</li>
+          <li>显示 token 计数图表（仅本地聚合）</li>
+        </ul>
+
+        <h2 id="share">5. 第三方共享</h2>
+        <p>SoftBuddy 不集成任何第三方分析、广告或崩溃上报 SDK。我们不会向任何第三方共享或出售你的数据。</p>
+        <p>如未来引入崩溃上报功能（如 Apple TestFlight 内置 crash report），将通过应用内开关明确询问你的同意，且仅传输匿名堆栈，不包含上述任何业务数据。</p>
+
+        <h2 id="storage">6. 本地存储与保留</h2>
+        <p>SoftBuddy 在你的 iPhone 上存储：</p>
+        <ul>
+          <li>配对过的主机列表（主机名 + 设备 UUID）</li>
+          <li>最近 200 条本地事件日志</li>
+          <li>你的应用偏好设置（暗色模式、密度、口袋角色变种等）</li>
+        </ul>
+        <p>这些数据保存在 App 沙盒内，随 App 一同被卸载即可彻底删除。你也可以在 App 内 <em>设置 → 重置</em> 中随时手动清除。</p>
+
+        <h2 id="permissions">7. 设备权限</h2>
+        <h3>蓝牙（必需）</h3>
+        <p>用于发现并连接你 Mac 上运行的 softbuddy-helper。如未授权，App 将无法工作。</p>
+        <h3>通知（可选）</h3>
+        <p>用于在 Claude 需要审批时提醒你。可在系统设置中随时关闭。</p>
+        <h3>动作与方向（可选）</h3>
+        <p>用于驱动"摇晃手机时小伙伴变 dizzy"的趣味彩蛋。完全可选，关闭不影响主功能。</p>
+
+        <h2 id="children">8. 未成年人</h2>
+        <p>SoftBuddy 不面向 13 岁以下儿童销售或推广，不收集儿童相关信息。我们的服务遵循 Apple App Store 的年龄分级要求。</p>
+
+        <h2 id="rights">9. 你的权利</h2>
+        <p>由于 SoftBuddy 不在云端保留你的任何数据，你对数据的"访问、更正、删除"权利可通过以下方式实现：</p>
+        <ul>
+          <li><strong>访问</strong>：所有数据都已可见于 App 内界面。</li>
+          <li><strong>导出</strong>：在 <em>设置 → 导出本地日志</em> 中导出 JSON。</li>
+          <li><strong>删除</strong>：卸载 App，或在 <em>设置 → 重置</em> 中清除。</li>
+        </ul>
+        <p>如你居住在 GDPR / CCPA / 中国《个人信息保护法》适用区域，本政策对应的"控制者 / 处理者"角色由 SoftBuddy Lab 承担。可向下方邮箱行使额外权利。</p>
+
+        <h2 id="changes">10. 政策变更</h2>
+        <p>若我们重大修订本政策，将在 App 内显著位置提示，并将"最近更新"日期同步更新。继续使用即视为接受新版本。</p>
+
+        <h2 id="contact">11. 联系我们</h2>
+        <p>对本政策或数据处理方式有任何疑问，请联系：</p>
+        <p style="margin: 0;"><a class="mono" href="mailto:litesky@foxmail.com" style="background: var(--ink-100); padding: 12px 16px; border-radius: 10px; display: inline-block; color: var(--ink-900); font-weight: 500;">litesky@foxmail.com</a></p>
+
+        <div class="callout" style="margin-top: 40px;">
+          <span class="label">小提示</span>
+          <p>觉得这条政策写得不够清楚？也欢迎来信吐槽。我们相信"读得懂的隐私政策"本身就是产品的一部分。</p>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand">
+          <span class="brand-mark">S</span><span>SoftBuddy</span>
+        </a>
+        <p style="margin-top: 14px; font-size: 14px; color: var(--ink-500); max-width: 280px;">
+          一只装在 iPhone 里的 Claude Code 像素小伙伴。
+        </p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="index.html#features">功能</a></li>
+          <li><a href="index.html#how">连接方式</a></li>
+          <li><a href="index.html#states">状态</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="support.html">支持中心</a></li>
+          <li><a href="support.html#contact">联系我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>法律</h4>
+        <ul>
+          <li><a href="privacy.html">隐私政策</a></li>
+          <li><a href="terms.html">服务条款</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>© 2026 SoftBuddy Lab. All rights reserved.</span>
+      <span>v1.0.0</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

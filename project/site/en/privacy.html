@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Privacy Policy — SoftBuddy</title>
+<meta name="description" content="SoftBuddy's privacy policy. SoftBuddy does not upload prompts, source code, or personal content. Only state signals over local Bluetooth."/>
+<link rel="stylesheet" href="../site.css"/>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><span class="brand-mark">S</span><span>SoftBuddy</span></a>
+    <nav class="nav-links">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap: 14px;">
+      <div class="lang-switch"><a href="../privacy.html">中</a><a href="privacy.html" class="active">EN</a></div>
+      <a href="index.html#download" class="nav-cta">Get the app</a>
+    </div>
+  </div>
+</header>
+
+<section class="legal-hero">
+  <div class="wrap">
+    <div class="eyebrow">LEGAL</div>
+    <h1 style="margin-top: 10px;">Privacy Policy</h1>
+    <p class="lede">Last updated: 2026-05-25 · Effective: 2026-05-25 · This English version is provided for reference.</p>
+  </div>
+</section>
+
+<section class="legal-body">
+  <div class="wrap">
+    <div class="legal-layout">
+
+      <aside class="legal-toc" aria-label="contents">
+        <h4>Contents</h4>
+        <ol>
+          <li><a href="#summary">Summary</a></li>
+          <li><a href="#collect">What we collect</a></li>
+          <li><a href="#not-collect">What we do <em>not</em> collect</a></li>
+          <li><a href="#use">How we use data</a></li>
+          <li><a href="#share">Third-party sharing</a></li>
+          <li><a href="#storage">Local storage &amp; retention</a></li>
+          <li><a href="#permissions">Device permissions</a></li>
+          <li><a href="#children">Children</a></li>
+          <li><a href="#rights">Your rights</a></li>
+          <li><a href="#changes">Changes</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </aside>
+
+      <main>
+        <div class="callout">
+          <span class="label">TL;DR</span>
+          <p>SoftBuddy never sends your prompts, source code, filenames, directory structure, token contents, or any account information to any server. Everything the little character shows on its face comes from a small enum value and a few counters sent over Bluetooth from your own Mac.</p>
+        </div>
+
+        <h2 id="summary">1. Summary</h2>
+        <p>SoftBuddy (the "App") is an iOS companion app developed by SoftBuddy Lab ("we", "us") that visualizes the live state of Claude Code running on your Mac as a small pixel character. The App is designed local-first and offline: no cloud services, no account required.</p>
+        <p>This policy explains how we handle the small amount of data involved when you use SoftBuddy.</p>
+
+        <h2 id="collect">2. What we collect</h2>
+        <p>SoftBuddy transmits the following over <strong>local Bluetooth Low Energy (BLE)</strong>, strictly between your iPhone and your Mac:</p>
+        <ul>
+          <li><strong>State enum</strong>: values like <code class="mono">idle</code> / <code class="mono">busy</code> / <code class="mono">attention</code> / <code class="mono">done</code>.</li>
+          <li><strong>Counters</strong>: number of running sessions, awaiting-approval count, daily token total (the number — not the content).</li>
+          <li><strong>Host name</strong>: your Mac's display name (e.g. <code class="mono">Felix's MacBook Pro</code>) shown in the UI to identify the connected host.</li>
+          <li><strong>Event timestamps</strong>: Unix seconds, used to render relative times like "Last turn 12 min ago".</li>
+        </ul>
+        <p>All of this stays between your two devices. <strong>Nothing is uploaded to our servers and nothing is sent to any third party.</strong></p>
+
+        <h2 id="not-collect">3. What we do <em>not</em> collect</h2>
+        <p>To be explicit, SoftBuddy <strong>never</strong> reads or transmits:</p>
+        <ul>
+          <li>Your prompts or Claude's responses</li>
+          <li>Source code, file contents, filenames, or directory paths</li>
+          <li>The text of Bash commands (only the "awaiting approval" signal is sent; the command text, if shown on the phone at all, is shown only with your explicit consent and never leaves the device)</li>
+          <li>API keys, account information, subscription info</li>
+          <li>Location, camera, microphone, photo library, contacts, calendar, health data</li>
+          <li>Advertising identifiers (IDFA) or any tracking identifier</li>
+        </ul>
+
+        <h2 id="use">4. How we use data</h2>
+        <p>The state signals received from your Mac are used only to:</p>
+        <ul>
+          <li>Drive the character's animation state (breathing, shaking, celebrating)</li>
+          <li>Show an in-app event history (latest 200 entries, local only)</li>
+          <li>Display token-usage charts (local aggregation only)</li>
+        </ul>
+
+        <h2 id="share">5. Third-party sharing</h2>
+        <p>SoftBuddy bundles no third-party analytics, advertising, or crash-reporting SDKs. We do not share or sell your data to anyone.</p>
+        <p>If we add optional crash reporting (e.g. Apple's TestFlight built-in) in the future, we'll add an explicit in-app toggle and only transmit anonymized stack traces — never the data above.</p>
+
+        <h2 id="storage">6. Local storage &amp; retention</h2>
+        <p>On your iPhone, SoftBuddy stores:</p>
+        <ul>
+          <li>The list of paired hosts (host name + device UUID)</li>
+          <li>Up to 200 recent local event log entries</li>
+          <li>Your app preferences (dark mode, density, character variant)</li>
+        </ul>
+        <p>This data lives in the app sandbox and is fully removed when you uninstall the App. You can also clear it manually in <em>Settings → Reset</em>.</p>
+
+        <h2 id="permissions">7. Device permissions</h2>
+        <h3>Bluetooth (required)</h3>
+        <p>Used to discover and connect to the softbuddy-helper running on your Mac. Without this permission, the App cannot function.</p>
+        <h3>Notifications (optional)</h3>
+        <p>Used to alert you when Claude needs your approval. You can disable this in system Settings at any time.</p>
+        <h3>Motion &amp; Orientation (optional)</h3>
+        <p>Drives the "shake the phone to dizzy the buddy" easter egg. Fully optional; disabling it has no effect on core functionality.</p>
+
+        <h2 id="children">8. Children</h2>
+        <p>SoftBuddy is not marketed to children under 13, and we do not knowingly collect information from children. Our App follows Apple App Store age rating requirements.</p>
+
+        <h2 id="rights">9. Your rights</h2>
+        <p>Because SoftBuddy keeps no data on the cloud, your "access, correction, deletion" rights are exercised directly on your device:</p>
+        <ul>
+          <li><strong>Access</strong>: all data is visible in the App itself.</li>
+          <li><strong>Export</strong>: <em>Settings → Export local log</em> exports JSON.</li>
+          <li><strong>Delete</strong>: uninstall the App, or use <em>Settings → Reset</em>.</li>
+        </ul>
+        <p>If you live in a jurisdiction covered by GDPR, CCPA, or China's Personal Information Protection Law, SoftBuddy Lab acts as the controller/processor under this policy. You may exercise additional rights by contacting us below.</p>
+
+        <h2 id="changes">10. Changes</h2>
+        <p>For material changes, we'll display a notice in-app and update the "Last updated" date above. Continued use after the effective date means you accept the new version.</p>
+
+        <h2 id="contact">11. Contact</h2>
+        <p>For any questions about this policy or our data handling:</p>
+        <p style="margin: 0;"><a class="mono" href="mailto:litesky@foxmail.com" style="background: var(--ink-100); padding: 12px 16px; border-radius: 10px; display: inline-block; color: var(--ink-900); font-weight: 500;">litesky@foxmail.com</a></p>
+
+        <div class="callout" style="margin-top: 40px;">
+          <span class="label">A note</span>
+          <p>Think this policy could be clearer? Tell us. A privacy policy you can actually read is part of the product.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand"><span class="brand-mark">S</span><span>SoftBuddy</span></a>
+        <p style="margin-top: 14px; font-size: 14px; color: var(--ink-500); max-width: 280px;">A pixel Claude Code companion that lives on your iPhone.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#states">States</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="support.html">Support center</a></li>
+          <li><a href="support.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>© 2026 SoftBuddy Lab. All rights reserved.</span>
+      <span>v1.0.0</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
